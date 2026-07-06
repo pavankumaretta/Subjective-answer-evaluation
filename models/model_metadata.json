@@ -1,0 +1,26 @@
+{
+  "model_name": "random_forest",
+  "created_at": "2026-07-06T07:51:33.041779+00:00",
+  "feature_names": [
+    "bert_similarity",
+    "tfidf_similarity",
+    "jaccard_similarity",
+    "reference_token_recall",
+    "keyword_coverage",
+    "length_ratio",
+    "numeric_consistency",
+    "negation_alignment",
+    "student_token_count_log"
+  ],
+  "labels": {
+    "incorrect": 0,
+    "partial": 1,
+    "correct": 2
+  },
+  "bert_enabled": false,
+  "transformer_model": null,
+  "test_accuracy": 0.988,
+  "test_macro_f1": 0.987979687253461,
+  "dataset_rows": 10000,
+  "dataset_source": "synthetic"
+}

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install lightweight CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Flask numpy pandas scikit-learn joblib boto3 pytest pytest-cov ruff
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        env:
+          ENABLE_BERT: "false"
+        run: pytest --cov=app --cov-report=term-missing
+      - name: Generate and train smoke benchmark
+        run: |
+          python scripts/generate_dataset.py --rows 600 --output data/ci_answers.csv
+          python scripts/train.py --data data/ci_answers.csv --model-out models/ci_model.joblib --metadata-out models/ci_metadata.json --report-out reports/ci_report.json

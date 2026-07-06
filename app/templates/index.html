@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subjective Answer Evaluator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Explainable AI-assisted grading</p>
+      <h1>Subjective Answer Evaluation System</h1>
+      <p>Compare a student response with a reference answer using semantic, lexical, rubric, and consistency signals.</p>
+    </section>
+
+    <form id="evaluation-form" class="card">
+      <label>Question<textarea id="question" required>Explain why caching improves application performance.</textarea></label>
+      <label>Reference answer<textarea id="reference" required>Caching stores frequently requested data closer to the application, reducing repeated database queries, network calls, and response latency.</textarea></label>
+      <label>Student answer<textarea id="student" required>Caching keeps commonly used data in a faster layer so the service performs fewer database lookups and returns responses faster.</textarea></label>
+      <label>Rubric keywords<input id="keywords" value="caching,database,latency"></label>
+      <label>Maximum score<input id="max-score" type="number" min="1" max="100" value="10"></label>
+      <button type="submit">Evaluate answer</button>
+    </form>
+
+    <section id="result" class="card result" hidden></section>
+    <p class="notice">Scores are decision support and should be reviewed by an instructor.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

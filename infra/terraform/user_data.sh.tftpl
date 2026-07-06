@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euxo pipefail
+
+dnf update -y
+dnf install -y docker git awscli
+systemctl enable --now docker
+usermod -aG docker ec2-user
+
+cd /opt
+git clone --branch "${repository_branch}" "${repository_url}" subjective-answer-evaluator
+cd subjective-answer-evaluator
+
+mkdir -p models reports
+if aws s3 cp "s3://${s3_bucket}/subjective-answer-evaluator/models/best_model.joblib" models/best_model.joblib; then
+  echo "Downloaded model from S3"
+else
+  docker build -t subjective-answer-evaluator:latest .
+  docker run --rm \
+    -v "$(pwd)/data:/app/data" \
+    -v "$(pwd)/models:/app/models" \
+    -v "$(pwd)/reports:/app/reports" \
+    subjective-answer-evaluator:latest \
+    /bin/sh -c "python scripts/generate_dataset.py --rows 10000 && python scripts/train.py"
+  aws s3 cp models/best_model.joblib "s3://${s3_bucket}/subjective-answer-evaluator/models/best_model.joblib"
+fi
+
+docker build -t subjective-answer-evaluator:latest .
+docker run -d --name subjective-answer-evaluator \
+  --restart unless-stopped \
+  -p 80:8000 \
+  -e APP_ENV=production \
+  -e ENABLE_BERT="${enable_bert}" \
+  -e MODEL_PATH=models/best_model.joblib \
+  -e S3_BUCKET="${s3_bucket}" \
+  subjective-answer-evaluator:latest

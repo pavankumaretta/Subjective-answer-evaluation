@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Subjective Answer Evaluation API
+  version: 1.0.0
+  description: Explainable AI-assisted subjective answer evaluation.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      responses:
+        "200":
+          description: Service is healthy
+  /ready:
+    get:
+      summary: Readiness check
+      responses:
+        "200":
+          description: Service readiness information
+  /api/v1/evaluate:
+    post:
+      summary: Evaluate a subjective answer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EvaluationRequest"
+      responses:
+        "200":
+          description: Evaluation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvaluationResponse"
+        "400":
+          description: Invalid request
+components:
+  schemas:
+    EvaluationRequest:
+      type: object
+      required: [question, reference_answer, student_answer]
+      properties:
+        question:
+          type: string
+        reference_answer:
+          type: string
+        student_answer:
+          type: string
+        max_score:
+          type: number
+          default: 10
+        rubric_keywords:
+          type: array
+          items:
+            type: string
+    EvaluationResponse:
+      type: object
+      properties:
+        label:
+          type: string
+          enum: [incorrect, partial, correct]
+        score:
+          type: number
+        max_score:
+          type: number
+        confidence:
+          type: number
+        class_probabilities:
+          type: object
+          additionalProperties:
+            type: number
+        feedback:
+          type: array
+          items:
+            type: string
+        explanation:
+          type: object
+        disclaimer:
+          type: string

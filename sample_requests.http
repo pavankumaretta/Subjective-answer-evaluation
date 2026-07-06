@@ -1,0 +1,14 @@
+### Health
+GET http://localhost:8000/health
+
+### Evaluate an answer
+POST http://localhost:8000/api/v1/evaluate
+Content-Type: application/json
+
+{
+  "question": "Explain why caching improves application performance.",
+  "reference_answer": "Caching stores frequently requested data in a faster layer, reducing repeated database queries, network calls, and response latency.",
+  "student_answer": "Caching keeps common data close to the application so it makes fewer database calls and responds faster.",
+  "max_score": 10,
+  "rubric_keywords": ["caching", "database", "latency"]
+}

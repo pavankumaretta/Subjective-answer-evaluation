@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-07-06T07:51:33.041779+00:00",
+  "dataset": "data/synthetic_answers.csv",
+  "dataset_rows": 10000,
+  "dataset_source": "synthetic",
+  "bert_enabled": false,
+  "transformer_model": null,
+  "selected_model": "random_forest",
+  "candidate_validation_metrics": {
+    "decision_tree": {
+      "validation_macro_f1": 0.867996662589209,
+      "validation_accuracy": 0.87
+    },
+    "random_forest": {
+      "validation_macro_f1": 0.9824528497043419,
+      "validation_accuracy": 0.9825
+    },
+    "xgboost": {
+      "validation_macro_f1": 0.9642332250614434,
+      "validation_accuracy": 0.964375
+    }
+  },
+  "test_accuracy": 0.988,
+  "test_macro_f1": 0.987979687253461,
+  "classification_report": {
+    "incorrect": {
+      "precision": 0.9708454810495627,
+      "recall": 0.9985007496251874,
+      "f1-score": 0.9844789356984479,
+      "support": 667.0
+    },
+    "partial": {
+      "precision": 0.9984496124031008,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9817073170731707,
+      "support": 667.0
+    },
+    "correct": {
+      "precision": 0.9955156950672646,
+      "recall": 1.0,
+      "f1-score": 0.9977528089887641,
+      "support": 666.0
+    },
+    "accuracy": 0.988,
+    "macro avg": {
+      "precision": 0.9882702628399761,
+      "recall": 0.9880059970014993,
+      "f1-score": 0.987979687253461,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.9882666401238623,
+      "recall": 0.988,
+      "f1-score": 0.9879748006925931,
+      "support": 2000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      666,
+      1,
+      0
+    ],
+    [
+      20,
+      644,
+      3
+    ],
+    [
+      0,
+      0,
+      666
+    ]
+  ],
+  "feature_names": [
+    "bert_similarity",
+    "tfidf_similarity",
+    "jaccard_similarity",
+    "reference_token_recall",
+    "keyword_coverage",
+    "length_ratio",
+    "numeric_consistency",
+    "negation_alignment",
+    "student_token_count_log"
+  ],
+  "limitations": [
+    "Synthetic test performance does not establish real-world grading accuracy.",
+    "Human review is required for high-stakes grading.",
+    "Evaluate fairness and calibration on institution-specific data before deployment."
+  ]
+}

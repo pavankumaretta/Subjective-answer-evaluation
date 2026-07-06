@@ -1,0 +1,26 @@
+[project]
+name = "subjective-answer-evaluator"
+version = "1.0.0"
+description = "Explainable subjective-answer evaluation using Flask, BERT features, and classical ML classifiers"
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Pavan Kumar Etta"}]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["data", "models", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true

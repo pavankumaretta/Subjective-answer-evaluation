@@ -1,0 +1,15 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f4f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { width: min(900px, 92vw); margin: 48px auto; }
+.hero { margin-bottom: 24px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .8rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 8px 0 12px; }
+.card { background: white; border: 1px solid #dfe6f1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(24, 40, 72, .08); margin-bottom: 20px; }
+label { display: grid; gap: 8px; font-weight: 700; margin-bottom: 18px; }
+textarea, input { width: 100%; border: 1px solid #b9c5d8; border-radius: 10px; padding: 12px; font: inherit; font-weight: 400; }
+textarea { min-height: 110px; resize: vertical; }
+button { border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; background: #172033; color: white; }
+.result h2 { margin-top: 0; }
+pre { white-space: pre-wrap; }
+.notice { color: #52617a; font-size: .9rem; }

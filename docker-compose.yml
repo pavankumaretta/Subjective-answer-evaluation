@@ -1,0 +1,14 @@
+services:
+  evaluator:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      ENABLE_BERT: "true"
+      MODEL_PATH: models/best_model.joblib
+      LOG_LEVEL: INFO
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+    restart: unless-stopped
